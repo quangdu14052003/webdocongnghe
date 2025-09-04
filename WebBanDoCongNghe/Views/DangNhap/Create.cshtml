@@ -1,0 +1,141 @@
+﻿@model WebBanDoCongNghe.Models.DangNhap
+
+<h2>Thêm Khách Hàng</h2>
+
+<style>
+    .form-horizontal {
+        background-color: #fae9e9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        width: 100%;
+        margin: 20px auto;
+    }
+
+        .form-horizontal h4 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .form-horizontal hr {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+    .control-label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    input[type="submit"] {
+        background-color: #5cb85c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #4cae4c;
+        }
+
+    .btn-default {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-default:hover {
+            background-color: #286090;
+        }
+
+    .text-danger {
+        color: #d9534f;
+        font-size: 18px;
+        font-weight: bold;
+        display: block;
+        margin-top: 5px;
+    }
+
+
+    .col-md-10 {
+        display: flex;
+        justify-content: center;
+        justify-items: center;
+        margin-left: 50px;
+    }
+</style>
+
+<div class="form-container">
+    @using (Html.BeginForm("Create", "DangNhap", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+
+        @Html.AntiForgeryToken()
+
+        <div class="form-horizontal">
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+            <div class="form-group">
+                <p>ID Khách Hàng</p>                <div class="col-md-10">
+                    @Html.EditorFor(model => model.IdKH, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.IdKH, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <p>Tên Tài Khoản</p>                <div class="col-md-10">
+                    @Html.EditorFor(model => model.TenTaiKhoan, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.TenTaiKhoan, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <p>Mật Khẩu</p>                <div class="col-md-10">
+                    @Html.EditorFor(model => model.MatKhau, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.MatKhau, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <p>Id Quyền</p>                <div class="col-md-10">
+                    @Html.EditorFor(model => model.IdQ, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.IdQ, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+            <div class="form-group">
+                <div class="col-md-offset-2 col-md-10">
+                    <input type="submit" value="Create" class="btn btn-default" />
+                </div>
+            </div>
+        </div>
+    }
+</div>
+<div>
+    @Html.ActionLink("Back to List", "Index")
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

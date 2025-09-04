@@ -1,0 +1,154 @@
+﻿@model WebBanDoCongNghe.Models.User
+
+@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<h2>Đăng Nhập</h2>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f8ff;
+        margin: 0;
+        margin-top: 200px;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-top: 50px;
+    }
+
+    form {
+        width: 400px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-container {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight:bold;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+    .nav-link {
+        text-align: center;
+        display: block;
+        margin: 10px 0;
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+    .dk {
+        background-color: blue;
+        color:white;
+        font-weight:bold;
+    }
+
+    p {
+        text-align: center;
+        color: red;
+    }
+</style>
+<div>
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50  d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <div class="container-fluid fixed-top">
+        <div class="container topbar bg-primary d-none d-lg-block">
+            <div class="d-flex justify-content-between">
+                <div class="top-info ps-2">
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#" class="text-white">123 phú hài ,Phan Thiết , Bình Thuận </a></small>
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">Nhom8@Gmail.com</a></small>
+                </div>
+                <div class="top-link pe-2">
+
+                </div>
+            </div>
+        </div>
+        <div class="container px-0">
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="~/Views/Home/Index.cshtml" class="navbar-brand"><h1 class="text-primary display-6">Technology</h1></a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        <a href="@Url.Action("Index", "CTsanpham")" class="nav-item nav-link active">Home</a>
+                        <a href="@Url.Action("Index", "GioHang")" class="nav-item nav-link">Shop</a>
+                    </div>
+
+                </div>
+                <div class="d-flex m-3 me-0">
+                    <a href="@Url.Action("Index", "GioHang")" class="position-relative me-4 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">@Session["soluong"].ToString()</span>
+                    </a>
+                    <a href="@Url.Action("login", "DangNhap")" class="my-auto">
+                        <i class="fas fa-user fa-2x"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+
+
+@using (Html.BeginForm("Login", "DangNhap", FormMethod.Post))
+{
+
+    <div class="form-container">
+        <p>Tên tài khoản</p>
+        @Html.TextBoxFor(m => m.TenTaiKhoan)
+    </div>
+    <div class="form-container">
+        <p>Mật khẩu</p>
+        @Html.PasswordFor(m => m.MatKhau)
+    </div>
+    <div class="form-container">
+        <a class="nav-link" href="@Url.Action("quenmk", "DangNhap")">Bạn quên mật khẩu ?</a>
+    </div>
+    <div class="form-container">
+        <a class="nav-link dk" href="@Url.Action("dangky", "DangNhap")">Đăng Ký</a>
+    </div>
+    <div class="form-container">
+        <input type="submit" value="Đăng Nhập" />
+    </div>
+    <p>@ViewBag.Message</p>
+}

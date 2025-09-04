@@ -1,0 +1,184 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+
+}
+<style>
+
+
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f0f8ff;
+        margin: 0;
+        margin-top: 200px;
+        padding: 0;
+    }
+
+    h2 {
+        text-align: center;
+        color: #333;
+        margin-top: 50px;
+    }
+
+    form {
+        width: 400px;
+        margin: 0 auto;
+        background-color: #fff;
+        padding: 20px;
+        border-radius: 5px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: bold;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 3px;
+    }
+
+    input[type="submit"] {
+        width: 100%;
+        padding: 10px;
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        border-radius: 3px;
+        cursor: pointer;
+        font-size: 16px;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #45a049;
+        }
+
+    .nav-link {
+        text-align: center;
+        display: block;
+        margin: 10px 0;
+        color: #007bff;
+        text-decoration: none;
+    }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+    p {
+        text-align: center;
+        color: red;
+    }
+
+    .btn-primary {
+        width: 100%;
+        padding: 10px;
+        background-color: #007bff;
+        border: none;
+        color: #fff;
+        font-weight: bold;
+        cursor: pointer;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+        }
+
+    .text-danger {
+        color: red;
+        text-align: center;
+        margin-top: 10px;
+    }
+</style>
+<div>
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50  d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <div class="container-fluid fixed-top">
+        <div class="container topbar bg-primary d-none d-lg-block">
+            <div class="d-flex justify-content-between">
+                <div class="top-info ps-2">
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#" class="text-white">123 phú hài ,Phan Thiết , Bình Thuận </a></small>
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">Nhom8@Gmail.com</a></small>
+                </div>
+                <div class="top-link pe-2">
+
+                </div>
+            </div>
+        </div>
+        <div class="container px-0">
+            @* ve trang chu *@
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="~/Views/Home/Index.cshtml" class="navbar-brand"><h1 class="text-primary display-6">Technology</h1></a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        @* thanh dieu huong *@
+                        <a href="@Url.Action("Index", "CTsanpham")" class="nav-item nav-link active">Home</a>
+                        <a href="@Url.Action("Index", "GioHang")" class="nav-item nav-link">Shop</a>
+                    </div>
+
+                </div>
+                <div class="d-flex m-3 me-0">
+                    @*<button class="btn-search btn border border-secondary btn-md-square rounded-circle bg-white me-4" data-bs-toggle="modal" data-bs-target="#searchModal"><i class="fas fa-search text-primary"></i></button>*@
+                    <a href="@Url.Action("Index", "GioHang")" class="position-relative me-4 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">3</span>
+                    </a>
+                    <a href="#" class="my-auto">
+                        <i class="fas fa-user fa-2x"></i>
+                    </a>
+                </div>
+            </nav>
+        </div>
+    </div>
+</div>
+<div class="form-container" >
+    <h2>Đăng Ký</h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label for="TenTaiKhoan">Tên tài khoản:</label>
+            <input id="TenTaiKhoan" name="TenTaiKhoan" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label for="MatKhau">Mật khẩu:</label>
+            <input id="MatKhau" name="MatKhau" type="password" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label for="HoVaTen">Họ và tên:</label>
+            <input id="HoVaTen" name="HoVaTen" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label for="Gmail">Gmail:</label>
+            <input id="Gmail" name="Gmail" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label for="SDT">Số điện thoại:</label>
+            <input id="SDT" name="SDT" type="text" class="form-control" required />
+        </div>
+        <div class="form-group">
+            <label for="DiaChi">Địa chỉ:</label>
+            <input id="DiaChi" name="DiaChi" type="text" class="form-control" required />
+        </div>
+        <input id="Submit" type="submit" value="Đăng Ký" class="btn btn-primary" />
+    </form>
+
+    @if (ViewBag.ErrorMessage != null)
+    {
+        <div class="text-danger">@ViewBag.ErrorMessage</div>
+    }
+</div>

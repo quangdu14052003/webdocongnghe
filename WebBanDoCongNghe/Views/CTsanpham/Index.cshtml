@@ -1,0 +1,257 @@
+﻿@model PagedList.IPagedList<WebBanDoCongNghe.Models.SanPham>
+@using PagedList.Mvc;
+@{
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+<style>
+    .trang .pagination {
+        display: flex;
+        justify-content: center;
+        padding-left: 0;
+        list-style: none;
+        border-radius: 0.25rem;
+        margin: 20px 0;
+    }
+
+    .trang .page-item {
+        margin: 0 5px;
+    }
+
+        .trang .page-item a {
+            color: #007bff;
+            text-decoration: none;
+            padding: 10px 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+            .trang .page-item a:hover {
+                background-color: #007bff;
+                color: white;
+                text-decoration: none;
+            }
+
+        .trang .page-item.active a {
+            background-color: #007bff;
+            color: white;
+            border-color: #007bff;
+        }
+
+        .trang .page-item.disabled a {
+            color: #6c757d;
+            pointer-events: none;
+            background-color: #fff;
+            border-color: #dee2e6;
+        }
+</style>
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+
+    <!-- Spinner Start -->
+
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50  d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <div class="container-fluid fixed-top">
+        <div class="container topbar bg-primary d-none d-lg-block">
+            <div class="d-flex justify-content-between">
+                <div class="top-info ps-2">
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#" class="text-white">123 phú hài ,Phan Thiết , Bình Thuận </a></small>
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">Nhom8@Gmail.com</a></small>
+                </div>
+                <div class="top-link pe-2">
+
+                </div>
+            </div>
+        </div>
+        <div class="container px-0">
+            @* ve trang chu *@
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="@Url.Action("Index","CTsanpham")" class="navbar-brand"><h1 class="text-primary display-6">Technology</h1></a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        @* thanh dieu huong *@
+                        <a href="@Url.Action("Index", "CTsanpham")" class="nav-item nav-link active">Home</a>
+                        <a href="@Url.Action("Index", "GioHang")" class="nav-item nav-link">Shop</a>
+                    </div>
+
+                </div>
+                <div class="d-flex m-3 me-0">
+                    @{
+                        if (Session["Username"] != null)
+                        {
+                            <a href="@Url.Action("TTdonhang", "NguoiDungTT")" class="position-relative me-4 my-auto" title="Thông tin @Session["Username"]">Xin chào, @Session["Username"]</a>
+                        } }
+                    <a href="@Url.Action("Index", "GioHang")" class="position-relative me-4 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">@Session["soluong"].ToString()</span>
+                    </a>
+                    @{
+                        if (Session["Username"] == null)
+                        {
+                            <a href="@Url.Action("login", "DangNhap")" class="my-auto" title="Đăng nhập">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("logout", "DangNhap")" class="my-auto" title="Đăng Xuất">
+                                <i class="fa-solid fa-right-from-bracket fa-2x"></i>
+                            </a>
+                        }
+                    }
+
+                </div>
+            </nav>
+        </div>
+
+    </div>
+
+
+    <!-- Spinner End -->
+    <!-- Hero Start -->
+    <div class="container-fluid py-5 mb-5 hero-header">
+        <div class="container py-5">
+            <div class="row g-5 align-items-center">
+                <div class="col-md-12 col-lg-7">
+                    <h4 class="mb-3 text-secondary">100% Real </h4>
+                    <h1 class="mb-5 display-3 text-primary">computer & phone</h1>
+                    <div class="position-relative mx-auto">
+
+                    </div>
+                </div>
+                <div class="col-md-12 col-lg-5">
+                    <div id="carouselId" class="carousel slide position-relative" data-bs-ride="carousel">
+                        <div class="carousel-inner" role="listbox">
+                            <div class="carousel-item active rounded">
+                                <img src="~/Hinh/acer_nitro_5.jpg" class="img-fluid w-100 h-100 bg-secondary rounded" alt="First slide" />
+                                <a href="@Url.Action("Details", "CTsanpham", new { id = 51 })" class="btn px-4 py-2 text-white rounded">Nitro 5</a>
+                            </div>
+                            <div class="carousel-item rounded" style="width:516px;height:339px;">
+                                <img src="~/Hinh/iphone13.jpg" class="img-fluid w-100 h-100 rounded" alt="Second slide" />
+                                <a href="@Url.Action("Details", "CTsanpham", new { id = 4})" class="btn px-4 py-2 text-white rounded">IPhone 13</a>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#carouselId" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#carouselId" data-bs-slide="next">
+                            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Hero End -->
+    <!-- Fruits Shop Start-->
+    <div class="container-fluid fruite py-5">
+        <div class="container py-5">
+            <div class="tab-class text-center">
+                <div class="row g-4">
+                    <div style="margin-bottom:50px" class="col-lg-4 text-start">
+                        <h1>Sản Phẩm Cửa Hàng</h1>
+                    </div>
+                    <div class="col-lg-8 text-end">
+                        <ul class="nav nav-pills d-inline-flex text-center mb-5">
+                            <li class="nav-item">
+                                <form method="post">
+                                    <input id="timkiem" type="text" name="timkiem" style="border-radius:20px ; width:350px" />
+                                    <button type="submit" style="font-family:'Times New Roman'; border-radius:10px">Tìm Kiếm</button>
+                                </form>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="tab-content">
+                        <div id="tab-1" class="tab-pane fade show p-0 active">
+                            <div class="row g-4">
+                                <!-- Sử dụng lưới Bootstrap -->
+                                @foreach (var item in Model)
+                                {
+                                    <div class="col-md-6 col-lg-4 col-xl-3">
+                                        <a href="@Url.Action("Details", "CTsanpham", new { id = item.IdSP })" style="text-decoration: none; color: inherit;">
+                                            <div class="rounded position-relative fruite-item">
+                                                <div class="fruite-img">
+                                                    <img src="/Hinh/@Url.Content(item.HinhAnh)" alt="Image" width="100" height="100" />
+                                                </div>
+                                                <div class="text-white bg-secondary px-3 py-1 rounded position-absolute" style="top: 10px; left: 10px;">Sale 50%</div>
+                                                <div class="p-4 border border-secondary border-top-0 rounded-bottom">
+                                                    <h4> @Html.DisplayFor(modelItem => item.TenSanPham) </h4>
+                                                    <p> @Html.DisplayFor(modelItem => item.Mota)</p>
+                                                    <div class="d-flex justify-content-between flex-lg-wrap">
+                                                        <p class="text-dark fs-5 fw-bold mb-0">
+                                                            @String.Format(new System.Globalization.CultureInfo("vi-VN"), "{0:n0}", item.DonGia) VNĐ
+                                                        </p>
+                                                        <a href="@Url.Action("AddToCart", "GioHang", new { id = item.IdSP })" class="btn border border-secondary rounded-pill px-3 text-primary add-to-cart">
+                                                            <i class="fa fa-shopping-bag me-2 text-primary"></i> Add to cart
+                                                        </a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </a>
+                                    </div>
+                                }
+                            </div> <!-- Đóng row -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="trang">
+        @Html.PagedListPager(Model, page => Url.Action("Index", new { page }),
+        new PagedListRenderOptions
+        {
+            LiElementClasses = new[] { "page-item" },
+            UlElementClasses = new[] { "pagination" }
+        })
+    </div>
+</body>
+
+</html>
+<div class="container-fluid bg-dark text-white-50 footer pt-5 mt-5">
+    <div class="container py-5">
+        <div class="pb-4 mb-4" style="border-bottom: 1px solid rgba(226, 175, 24, 0.5) ;">
+            <div class="row g-4">
+                <div class="col-lg-3">
+                    <a href="#">
+                        <h1 class="text-primary mb-0">Technology</h1>
+                        <p class="text-secondary mb-0">read 100%</p>
+                    </a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="position-relative mx-auto">
+                    </div>
+                </div>
+                <div class="col-lg-3">
+                    <div class="d-flex justify-content-end pt-3">
+                        <a class="btn  btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-secondary me-2 btn-md-square rounded-circle" href=""><i class="fab fa-youtube"></i></a>
+                        <a class="btn btn-outline-secondary btn-md-square rounded-circle" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row g-5">
+            <div style="display:flex; align-items:center; justify-content:center; padding:20px">
+                <h4 style="padding:20px" class="text-light mb-3">Contact</h4>
+                <p style="padding:20px">Address: 123 phú hài ,Phan Thiết , Bình Thuận</p>
+                <p style="padding:20px">Email: Nhom8@Gmail.com</p>
+                <p style="padding:20px">Phone: +0123 4567 8910</p>
+            </div>
+        </div>
+    </div>
+</div>

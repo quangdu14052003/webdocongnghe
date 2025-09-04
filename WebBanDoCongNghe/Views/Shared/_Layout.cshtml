@@ -1,0 +1,70 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title Admin Controler</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <style>
+        .sidebar {
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            background-color: #343a40;
+            padding-top: 20px;
+        }
+
+            .sidebar a {
+                color: white;
+                display: block;
+                padding: 10px 15px;
+                text-decoration: none;
+            }
+
+                .sidebar a:hover {
+                    background-color: #007bff;
+                    color: white;
+                }
+
+        .content {
+            margin-left: 280px;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <nav class="sidebar">
+        <h4 class="text-light text-center">Admin Controler</h4>
+        <a href="@Url.Action("selectkhachhang", "khachhang")">Quản lý Khách Hàng</a>
+        <a href="@Url.Action("selectdonhang", "donhang")">Quản lý Đơn Hàng</a>
+        <a href="@Url.Action("selectdangnhap", "dangnhap")">Quản lý Đăng Nhập</a>
+        <a href="@Url.Action("selectsanpham", "sanpham")">Quản Lý Sản Phẩm</a>
+        <a href="@Url.Action("selectCTDH", "ChiTietDonHang")">Quản Lý Chi Chi Tiết Đơn Hàng</a>
+        <a href="@Url.Action("selectthanhtoan", "ThanhToan")">Quản Lý Thanh Toán</a>
+        <a href="@Url.Action("Logout", "DangNhap")">Đăng Xuất</a>
+
+    </nav>
+    <div class="content">
+        <header class="d-flex justify-content-between align-items-center pb-3 mb-4 border-bottom">
+            <h1>@ViewBag.Title</h1>
+            <span>Welcome, Admin</span>
+        </header>
+
+        <div>
+            @RenderBody()
+        </div>
+
+
+        <footer class="pt-4 mt-4 border-top">
+            <p>&copy; @DateTime.Now.Year - Admin Controler</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+</body>
+</html>

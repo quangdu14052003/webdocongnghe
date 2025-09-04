@@ -1,0 +1,247 @@
+﻿@model WebBanDoCongNghe.Models.KhachHang
+
+@{
+    ViewBag.Title = "Edit";
+    Layout = "~/Views/Shared/_LayoutUser.cshtml";
+}
+
+<style>
+    .sidebar {
+        height: 100vh;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 200px;
+        background-color: white;
+        padding-top: 20px;
+        margin-top: 150px;
+    }
+
+        .sidebar a {
+            color: #81c408;
+            display: block;
+            padding: 10px 15px;
+            text-decoration: none;
+        }
+
+            .sidebar a:hover {
+                background-color: #007bff;
+                color: white;
+            }
+
+    .content {
+        margin-left: 280px;
+        padding: 20px;
+    }
+
+    .ttnd {
+        margin-top: 200px;
+        margin-left: 200px;
+    }
+
+    .form-horizontal {
+        background-color: #fae9e9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        max-width: 700px;
+        width: 100%;
+        margin: 20px auto;
+    }
+
+        .form-horizontal h4 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .form-horizontal hr {
+            margin-top: 10px;
+            margin-bottom: 20px;
+            border: none;
+            border-top: 1px solid #ddd;
+        }
+
+    .control-label {
+        font-weight: bold;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 4px;
+        padding: 10px;
+        font-size: 14px;
+        width: 100%;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    input[type="submit"] {
+        background-color: #5cb85c;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 4px;
+        cursor: pointer;
+        transition: background-color 0.3s ease;
+    }
+
+        input[type="submit"]:hover {
+            background-color: #4cae4c;
+        }
+
+    .btn-default {
+        background-color: #337ab7;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 4px;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-default:hover {
+            background-color: #286090;
+        }
+
+    .text-danger {
+        color: #d9534f;
+        font-size: 18px;
+        font-weight: bold;
+        display: block;
+        margin-top: 5px;
+    }
+
+
+    .col-md-10 {
+        display: flex;
+        justify-content: center;
+        justify-items: center;
+        margin-left: 50px;
+    }   
+</style>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>Index</title>
+</head>
+<body>
+
+
+    <div id="spinner" class="show w-100 vh-100 bg-white position-fixed translate-middle top-50 start-50  d-flex align-items-center justify-content-center">
+        <div class="spinner-grow text-primary" role="status"></div>
+    </div>
+    <div class="container-fluid fixed-top">
+        <div class="container topbar bg-primary d-none d-lg-block">
+            <div class="d-flex justify-content-between">
+                <div class="top-info ps-2">
+                    <small class="me-3"><i class="fas fa-map-marker-alt me-2 text-secondary"></i> <a href="#" class="text-white">123 phú hài ,Phan Thiết , Bình Thuận </a></small>
+                    <small class="me-3"><i class="fas fa-envelope me-2 text-secondary"></i><a href="#" class="text-white">Nhom8@Gmail.com</a></small>
+                </div>
+                <div class="top-link pe-2">
+
+                </div>
+            </div>
+        </div>
+        <div class="container px-0">
+            <nav class="navbar navbar-light bg-white navbar-expand-xl">
+                <a href="@Url.Action("Index","CTsanpham")" class="navbar-brand"><h1 class="text-primary display-6">Technology</h1></a>
+                <button class="navbar-toggler py-2 px-3" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="fa fa-bars text-primary"></span>
+                </button>
+                <div class="collapse navbar-collapse bg-white" id="navbarCollapse">
+                    <div class="navbar-nav mx-auto">
+                        <a href="@Url.Action("Index", "CTsanpham")" class="nav-item nav-link active">Home</a>
+                        <a href="@Url.Action("Index", "GioHang")" class="nav-item nav-link">Shop</a>
+                    </div>
+
+                </div>
+                <div class="d-flex m-3 me-0">
+                    @{
+                        if (Session["Username"] != null)
+                        {
+                            <a href="@Url.Action("TTdonhang", "NguoiDungTT")" class="position-relative me-4 my-auto" title="Thông tin @Session["Username"]">Xin chào, @Session["Username"]</a>
+                        } }
+                    <a href="@Url.Action("Index", "GioHang")" class="position-relative me-4 my-auto">
+                        <i class="fa fa-shopping-bag fa-2x"></i>
+                        <span class="position-absolute bg-secondary rounded-circle d-flex align-items-center justify-content-center text-dark px-1" style="top: -5px; left: 15px; height: 20px; min-width: 20px;">@Session["soluong"].ToString()</span>
+                    </a>
+                    @{
+                        if (Session["Username"] == null)
+                        {
+                            <a href="@Url.Action("login", "DangNhap")" class="my-auto" title="Đăng nhập">
+                                <i class="fas fa-user fa-2x"></i>
+                            </a>
+                        }
+                        else
+                        {
+                            <a href="@Url.Action("logout", "DangNhap")" class="my-auto" title="Đăng Xuất">
+                                <i class="fa-solid fa-right-from-bracket fa-2x"></i>
+                            </a>
+                        }
+                    }
+
+                </div>
+            </nav>
+        </div>
+
+    </div>
+    <nav class="sidebar">
+        <a href="@Url.Action("TTdonhang", "NguoiDungTT")">Thông tin đơn hàng</a>
+        <a href="@Url.Action("TTKH", "NguoiDungTT")">Thông tin người dùng</a>
+
+    </nav>
+    <div class="ttnd">
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="form-horizontal">
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                @Html.HiddenFor(model => model.IdKH)
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.HoVaTen, "Họ và Tên", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.HoVaTen, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.HoVaTen, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Gmail, "Gmail", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Gmail, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Gmail, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.SDT, "Số Điện Thoại", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.SDT, new { htmlAttributes = new { @class = "form-control" , maxlength = "10" } })
+                        @Html.ValidationMessageFor(model => model.SDT, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.DiaChi, "Địa Chỉ", htmlAttributes: new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.DiaChi, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.DiaChi, "", new { @class = "text-danger" })
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="col-md-offset-2 col-md-10">
+                        <input type="submit" value="Lưu" class="btn " />
+                    </div>
+                </div>
+            </div>
+        }       
+    </div>
+</body>
+</html>
+

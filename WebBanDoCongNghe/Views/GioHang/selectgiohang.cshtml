@@ -1,0 +1,118 @@
+﻿@model IEnumerable<WebBanDoCongNghe.Models.sp_giohangResult>
+
+@{
+    ViewBag.Title = "selectgiohang";
+}
+
+<h2>selectgiohang</h2>
+<style>
+    /* Style for table */
+    .table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        font-size: 16px;
+    }
+
+        .table th, .table td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .table th {
+            background-color: #f4f4f4;
+            font-weight: bold;
+        }
+
+        .table tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .table tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    /* Style for action links */
+    .btn {
+        padding: 8px 12px;
+        text-decoration: none;
+        color: white;
+        border-radius: 4px;
+        font-size: 14px;
+        margin-right: 5px;
+    }
+
+    .btn-create {
+        background-color: #28a745;
+    }
+
+    .btn-edit {
+        background-color: #007bff;
+    }
+
+    .btn-details {
+        background-color: #17a2b8;
+    }
+
+    .btn-delete {
+        background-color: #dc3545;
+    }
+
+    .btn:hover {
+        opacity: 0.8;
+    }
+
+    /* Style for images */
+    .product-image {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+</style>
+
+<p>
+    @Html.ActionLink("Create New", "Create", null, new { @class = "btn btn-create" })
+</p>
+<table class="table">
+    <tr>
+        <th>
+            @Html.DisplayNameFor(model => model.TenSanPham)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.SoLuong)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.thanhtien)
+        </th>
+        <th>
+            @Html.DisplayNameFor(model => model.HinhAnh)
+        </th>
+        <th></th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenSanPham)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.SoLuong)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.thanhtien)
+            </td>
+            <td>
+                <img src="@Url.Content(item.HinhAnh)" alt="Product Image" class="product-image" />
+            </td>
+            <td>
+                @Html.ActionLink("Edit", "Edit", new { @*id = item*@ }, new { @class = "btn btn-edit" }) |
+                @Html.ActionLink("Details", "Details", new { @*id = item.PrimaryKey*@ }, new { @class = "btn btn-details" }) |
+                @Html.ActionLink("Delete", "Delete", new { @*id = item.PrimaryKey*@ }, new { @class = "btn btn-delete", onclick = "return confirm('Are you sure?');" })
+            </td>
+        </tr>
+    }
+
+</table>
